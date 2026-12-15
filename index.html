@@ -6,7 +6,6 @@
 <meta name="color-scheme" content="light dark">
 <title>Ayİzi: a private cycle tracker (case study)</title>
 <meta name="description" content="A private cycle tracker for one person: one-tap logging, a PIN, estimates in a calendar and quiet reminders. Started on Google Apps Script, now on Vercel and Neon. Case study with invented data and no source code.">
-<link rel="icon" href="data:,">
 <link rel="canonical" href="https://mkemalkahraman.github.io/ayizi-case-study/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Ayİzi case study">
@@ -21,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a14a61'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="tema.css">
 <link rel="stylesheet" href="ortak.css">
 <script src="ortak.js" defer></script>
@@ -118,7 +118,7 @@
       <div class="text">
         <p class="label">Privacy and reminders</p>
         <h2>Locked, and quiet on the lock screen</h2>
-        <p>Opening the link shows only a PIN screen. The page never receives the PIN; it only learns how many digits to expect. Reminders can arrive as a phone notification once the app is added to the home screen, or by email if that is set up, and by default they say almost nothing.</p>
+        <p>Opening the link shows only a PIN screen. The PIN is checked only on the server. Reminders can arrive as a phone notification once the app is added to the home screen, or by email if that is set up, and by default they say almost nothing.</p>
         <ul class="points"><li>After the last digit the app signs in by itself. Too many wrong tries lock the screen for a while</li><li>The PIN can be changed inside the app; doing so signs out every other phone</li><li>The default reminder is one plain line. Day numbers and hints appear only if details are switched on</li><li>Old records can be brought over from a CSV file; a first check writes nothing and reports problems before anything is added</li></ul>
         <p class="note" style="margin-top:18px">"PIN'ini gir, devam edelim" = enter your PIN, let's go on. "Telefona bildirim" = phone notification. "PIN'i değiştir" = change PIN. "Eski verileri içe aktar" = import old data.</p>
       </div>
@@ -144,7 +144,7 @@
     <h2>The parts that are not on screen</h2>
     <div class="cards">
       <div class="card"><h3>Hosting</h3><p>The page is plain static files with no framework. The server side is ten small functions on Vercel, and the data sits in a Postgres database on Neon.</p></div>
-      <div class="card"><h3>Security on the server</h3><p>A correct PIN returns a 90-day session key; the database keeps only its SHA-256 digest, for at most five sessions. A changed PIN is stored as a salted scrypt digest. Each wrong guess is counted in the same database statement that allows it, so parallel requests cannot beat the limit. Every write carries a request id, so a repeated tap never writes twice.</p></div>
+      <div class="card"><h3>Security on the server</h3><p>A correct PIN returns a 90-day session key; the database keeps only its SHA-256 digest, for at most five sessions. Each wrong guess is counted in the same database statement that allows it, so parallel requests cannot beat the limit. Every write carries a request id, so a repeated tap never writes twice.</p></div>
       <div class="card"><h3>No health data in logs</h3><p>The operations log records the action and the result, never flow, pain, complaints or notes. Dates inside error messages are masked.</p></div>
       <div class="card"><h3>Nothing kept on the phone</h3><p>The phone stores only the session key. A copy of the data would make opening faster, but a lost phone would then show old data even after the PIN is changed. I chose safety over speed. The service worker only shows notifications and caches nothing.</p></div>
       <div class="card"><h3>Who sees what</h3><p>Vercel and Neon host the app and the data. Google Fonts serves the two typefaces, which is only a font request. Push notifications pass through the push service of the phone maker and carry a short plain text. Email is optional and sent only when set up. There is no analytics and no ads.</p></div>
@@ -179,6 +179,7 @@
       <a href="https://mkemalkahraman.github.io/fisasistan-case-study/">FişAsistan</a>
       <a href="https://mkemalkahraman.github.io/masraf-case-study/">Masraf</a>
       <a href="https://mkemalkahraman.github.io/ayizi-case-study/" aria-current="page">Ayİzi</a>
+      <a href="https://mkemalkahraman.github.io/hermesdeebot-case-study/">Hermes DeeBot</a>
     </nav>
     Ayİzi case study · No source code is published · All data shown is invented
   </div>
